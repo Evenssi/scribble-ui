@@ -138,6 +138,85 @@ export type Dictionary = {
     components: string;
     statusLine: string;
     items: Record<ComponentSlug, { name: string; desc: string }>;
+    hero: {
+      badge: string;
+      titleLine1: string;
+      titleAccent: string;
+      titleLine2: string;
+      tagline: string;
+      ctaPrimary: string;
+      ctaSecondary: string;
+      installCommand: string;
+      installCopyHint: string;
+      meta: string;
+      stickyDraftLabel: string;
+      stickyToastTitle: string;
+      stickyToastBody: string;
+      stickyCardTitle: string;
+      stickyCardBody1: string;
+      stickyCardBody2: string;
+      stickyCardBody3: string;
+      stickyTagPrefix: string;
+      stickyTagName: string;
+    };
+    quickStart: {
+      kicker: string;
+      title: string;
+      subtitle: string;
+      steps: {
+        install: { stepLabel: string; title: string; code: string; description: string };
+        tokens: { stepLabel: string; title: string; code: string; description: string };
+        filters: { stepLabel: string; title: string; code: string; description: string };
+        draw: { stepLabel: string; title: string; code: string; description: string };
+      };
+    };
+    why: {
+      kicker: string;
+      title: string;
+      subtitle: string;
+      cards: {
+        craft: { title: string; body: string };
+        zeroRuntime: { title: string; body: string };
+        production: { title: string; body: string };
+      };
+    };
+    showcase: {
+      kicker: string;
+      title: string;
+      subtitle: string;
+      filters: {
+        all: string;
+        dataEntry: string;
+        feedback: string;
+        navigation: string;
+        overlay: string;
+        layout: string;
+      };
+      previews: {
+        button: { title: string; description: string; demoLabel: string };
+        input: { title: string; description: string; demoPlaceholder: string };
+        toast: { title: string; description: string; demoMessage: string };
+        modal: { title: string; description: string; demoTitle: string; demoBody: string };
+        tabs: { title: string; description: string; tab1: string; tab2: string };
+        tooltip: { title: string; description: string; demoLabel: string };
+        switch: { title: string; description: string };
+        card: { title: string; description: string; demoTitle: string; demoBody: string };
+        select: { title: string; description: string; demoPlaceholder: string };
+        drawer: { title: string; description: string; demoLabel: string };
+        breadcrumb: { title: string; description: string; demoHome: string; demoComponents: string; demoCurrent: string };
+        avatar: { title: string; description: string };
+      };
+      viewAll: string;
+    };
+    footer: {
+      brandTagline: string;
+      license: string;
+      docs: { title: string; quickStart: string; components: string; theming: string; changelog: string };
+      community: { title: string; github: string; issues: string; discussions: string; contribute: string };
+      more: { title: string; releases: string; designKit: string; friends: string };
+      copyright: string;
+      madeWith: string;
+    };
   };
   components: Partial<Record<ComponentSlug, ComponentDoc>>;
 };
@@ -215,6 +294,188 @@ export const zhCN: Dictionary = {
       timeline: { name: 'Timeline', desc: '— 纵向事件带，支持左 / 右 / 交替模式与 5 种状态点。' },
       toast: { name: 'Toast', desc: '— 命令式通知，6 个出现位置、悬停暂停与多种变体。' },
       tooltip: { name: 'Tooltip', desc: '— portal 化气泡，支持悬停 + 聚焦触发、自动翻转与点击切换。' },
+    },
+
+    hero: {
+      badge: 'v0.4 · 35 个手绘组件已上线',
+      titleLine1: '一套看起来',
+      titleAccent: '不老实',
+      titleLine2: '的 React UI 库。',
+      tagline:
+        '手绘纸质背景 · 手书笔迹 · 硬阴影偏移。让你的原型与内部工具不再跳 Material 三件套。零运行时，按 token 接入，SSR 友好。',
+      ctaPrimary: '快速开始',
+      ctaSecondary: '浏览组件',
+      installCommand: 'pnpm add scribble-ui',
+      installCopyHint: '复制',
+      meta: 'MIT · React 18+ · 支持 Tree-shake · 零运行时',
+      stickyDraftLabel: 'Save Draft',
+      stickyToastTitle: '保存成功',
+      stickyToastBody: '草稿已存好，去吃午餐吧。',
+      stickyCardTitle: '周报 · W22',
+      stickyCardBody1: '1. 重构 Modal API',
+      stickyCardBody2: '2. 补齐 ToC scroll-spy',
+      stickyCardBody3: '3. 重画 Logo（就在这里）',
+      stickyTagPrefix: '# new ·',
+      stickyTagName: 'Tooltip',
+    },
+
+    quickStart: {
+      kicker: 'Quick Start',
+      title: '四步上身。不必读 3000 字 README',
+      subtitle: '从安装到画出第一个按钮，大约花你一杯咖啡的时间。',
+      steps: {
+        install: {
+          stepLabel: '1',
+          title: '安装',
+          code: '$ pnpm add scribble-ui',
+          description: 'npm / yarn / bun 同样可用。依赖 React 18+。',
+        },
+        tokens: {
+          stepLabel: '2',
+          title: '接入 tokens',
+          code: "import 'scribble-ui/styles/tokens.css';\nimport 'scribble-ui/styles/components.css';",
+          description: '两行 CSS 导入，主题靠 CSS Variables 调。',
+        },
+        filters: {
+          stepLabel: '3',
+          title: '挂上 SVG 滤镜',
+          code: '<HandDrawnFilters />',
+          description: '在根组件挂一次。全局只要一份。',
+        },
+        draw: {
+          stepLabel: '4',
+          title: '开画',
+          code: '<Button variant="primary">Hi</Button>',
+          description: '任意组件拿过来就用。记得加个微笑。',
+        },
+      },
+    },
+
+    why: {
+      kicker: 'Why scribble-ui',
+      title: '不是另一个带阴影的 Material clone',
+      subtitle: '为了让原型、内部工具、设计资源库里那些"严肃但让人犯困"的界面，重新拥有人味。',
+      cards: {
+        craft: {
+          title: '手作手感、设计师调教过',
+          body: '每个边框都是 SVG turbulence 手动调出来的 wobble，阴影是硬偏移不是高斯模糊，微旋转什么量都细心调过。',
+        },
+        zeroRuntime: {
+          title: '零运行时 · 只是 CSS 和一份 SVG',
+          body: '所有样式走 CSS Variables 和 SVG filter，零运行时开销。你现有的主题不被劫持，只是多了一套选项。',
+        },
+        production: {
+          title: 'i18n / SSR / Tree-shake 全套在线',
+          body: '内置中 / 英双语字典，Next.js App Router 友好，ESM 按需引入，安全地拼进生产项目。',
+        },
+      },
+    },
+
+    showcase: {
+      kicker: '// Components',
+      title: '35+ 个组件，挑顺手的拿走',
+      subtitle: '每一个都自带便利贴黄、毛笔黑边和那点儿手抖。复制即可使用。',
+      filters: {
+        all: '全部 (35)',
+        dataEntry: '表单输入',
+        feedback: '反馈提示',
+        navigation: '导航',
+        overlay: '浮层弹窗',
+        layout: '布局排版',
+      },
+      previews: {
+        button: {
+          title: 'Button',
+          description: '4 种语义 × 3 个尺寸，带加载状态。',
+          demoLabel: '点我',
+        },
+        input: {
+          title: 'Input',
+          description: '受控与非受控，内置清除、错误提示。',
+          demoPlaceholder: '贴你的名字…',
+        },
+        toast: {
+          title: 'Toast',
+          description: '4 种状态、堆叠动画、自动关闭。',
+          demoMessage: '已保存',
+        },
+        modal: {
+          title: 'Modal',
+          description: '点击 / ESC 关闭、焦点陷阱、能堆叠。',
+          demoTitle: '确认吗？',
+          demoBody: '请再看一眼。',
+        },
+        tabs: {
+          title: 'Tabs',
+          description: '受控 / 非受控，箭头键切换。',
+          tab1: '查看',
+          tab2: '编辑',
+        },
+        tooltip: {
+          title: 'Tooltip',
+          description: '智能避让、延迟显示、指针箭头。',
+          demoLabel: '提示你一下',
+        },
+        switch: {
+          title: 'Switch',
+          description: '受控 / 非受控，切换时带点弹跳。',
+        },
+        card: {
+          title: 'Card',
+          description: 'Header / Body / Footer 插槽，能贴胶带。',
+          demoTitle: '今日闲聊',
+          demoBody: '天气不错。',
+        },
+        select: {
+          title: 'Select',
+          description: '下拉带搜索、快捷键选中。',
+          demoPlaceholder: '选个颜色…',
+        },
+        drawer: {
+          title: 'Drawer',
+          description: '四边抽屉、背景遮罩、支持手势。',
+          demoLabel: '菜单',
+        },
+        breadcrumb: {
+          title: 'Breadcrumb',
+          description: '面包屑导航、自定义分隔符。',
+          demoHome: '首页',
+          demoComponents: '组件',
+          demoCurrent: 'Button',
+        },
+        avatar: {
+          title: 'Avatar',
+          description: '图片头像 / 文字占位 / 堆叠组。',
+        },
+      },
+      viewAll: '看看全部 35 个组件 →',
+    },
+
+    footer: {
+      brandTagline: '手绘风的 React 组件库。便利贴黄 + 不对称圆角 + 硬阴影偏移。',
+      license: '公开 · 免费 · MIT License',
+      docs: {
+        title: '文档',
+        quickStart: '快速开始',
+        components: '组件总览',
+        theming: '主题定制',
+        changelog: '变更记录',
+      },
+      community: {
+        title: '社区',
+        github: 'GitHub',
+        issues: 'Issues',
+        discussions: 'Discussions',
+        contribute: '贡献指南',
+      },
+      more: {
+        title: '更多',
+        releases: '发布日志',
+        designKit: '设计资源',
+        friends: '朋友链接',
+      },
+      copyright: '© 2026 scribble-ui · 由设计师 + 工程师在咖啡馆画出来。',
+      madeWith: '手绘 ❤ on a yellow notepad',
     },
   },
 

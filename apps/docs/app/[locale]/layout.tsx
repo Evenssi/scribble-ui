@@ -10,11 +10,9 @@ import 'scribble-ui/styles/components.css';
 
 import './globals.css';
 
-import { DocsNavLink } from '../../components/DocsNavLink';
 import { DocsTopbar } from '../../components/DocsTopbar';
 import { isLocale, locales, type Locale } from '../../i18n/config';
 import { getDictionary } from '../../i18n/getDictionary';
-import { COMPONENT_GROUPS } from '../../i18n/groups';
 
 type LayoutParams = { locale: string };
 
@@ -43,6 +41,19 @@ export async function generateMetadata({
   };
 }
 
+/**
+ * Locale shell.
+ *
+ * Owns everything that's identical for the marketing home AND the docs
+ * area: <html lang>, the SVG-defs filter mount, the sticky topbar, and
+ * locale validation. The sidebar/two-column shell lives one level
+ * deeper in `(docs)/layout.tsx` so the home page can render full-bleed
+ * without paying the 240px sidebar tax.
+ *
+ * Route groups `(home)` / `(docs)` do NOT show up in the URL, so all
+ * existing links (`/zh-CN`, `/zh-CN/components/button`, ...) keep
+ * working unchanged.
+ */
 export default async function LocaleLayout({
   children,
   params,
@@ -55,14 +66,6 @@ export default async function LocaleLayout({
   const dict = await getDictionary(locale);
   const { nav, topbar } = dict;
 
-  // Structural grouping (which slug belongs to which group, in what order)
-  // lives in i18n/groups.ts so the sidebar and home page can't drift apart.
-  // Translatable text (group titles, item names) still comes from the dict.
-  const groups = COMPONENT_GROUPS.map(({ key, items }) => ({
-    title: nav.groups[key],
-    items,
-  }));
-
   return (
     <html lang={locale}>
       <body>
@@ -71,31 +74,7 @@ export default async function LocaleLayout({
 
         <DocsTopbar locale={locale} brand={nav.brand} t={topbar} />
 
-        <div className="docs-shell">
-          <aside className="docs-sidebar">
-            <nav className="docs-nav">
-              <p className="docs-nav-section">{nav.gettingStarted}</p>
-              <DocsNavLink href={`/${locale}`}>{nav.introduction}</DocsNavLink>
-
-              {groups.map((group) => (
-                <details key={group.title} className="docs-nav-group" open>
-                  <summary className="docs-nav-section docs-nav-summary">
-                    {group.title}
-                  </summary>
-                  {group.items.map((slug) => (
-                    <DocsNavLink
-                      key={slug}
-                      href={`/${locale}/components/${slug}`}
-                    >
-                      {dict.home.items[slug as keyof typeof dict.home.items].name}
-                    </DocsNavLink>
-                  ))}
-                </details>
-              ))}
-            </nav>
-          </aside>
-          <main className="docs-main">{children}</main>
-        </div>
+        {children}
       </body>
     </html>
   );

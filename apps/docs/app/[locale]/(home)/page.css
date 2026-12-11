@@ -1,0 +1,43 @@
+/* =====================================================================
+   Home page shell (marketing)
+   Lives in the `(home)` route group, sibling to `(docs)`. The locale
+   layout already provides the topbar; this page owns the rest of the
+   viewport from edge to edge.
+   ===================================================================== */
+
+.home-main {
+  display: block;
+  /* The locale topbar is 56px sticky — push the home below it. */
+  /* No max-width / no horizontal padding: each section centers its own
+     content via an internal `--home-content-max` clamp so visuals can
+     bleed (footer, why-cards) while text/CTA stay readable. */
+}
+
+.home {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 56px);
+
+  /* Paper-grid background using the existing token palette. The dot
+     grid is a single radial-gradient pattern so we don't ship a PNG. */
+  background-color: #fffbeb;
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: 0 0;
+}
+
+/* Each section is full-width; readable copy is clamped inside. */
+.home > section {
+  width: 100%;
+}
+
+/* Shared "max content width" — sections that need it use
+   `max-width: var(--home-content-max)` + `margin-inline: auto` so the
+   1440-wide design renders 1:1 on a 1440 viewport but still breathes
+   at smaller widths. */
+.home {
+  --home-content-max: 1280px;
+  --home-gutter: clamp(20px, 4vw, 64px);
+}

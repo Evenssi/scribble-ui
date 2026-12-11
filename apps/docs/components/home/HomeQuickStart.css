@@ -1,0 +1,161 @@
+/* =====================================================================
+   HomeQuickStart — four-step install / setup walkthrough
+   ===================================================================== */
+
+.home-quick-start {
+  padding: 64px 0;
+}
+
+.home-quick-start__inner {
+  max-width: var(--home-content-max);
+  margin-inline: auto;
+  padding-inline: var(--home-gutter);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.home-quick-start__head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.home-quick-start__kicker {
+  display: inline-block;
+  background: var(--su-note-yellow);
+  color: var(--su-ink-primary);
+  border: 1.5px solid var(--su-ink-primary);
+  border-radius: var(--su-radius-tag);
+  padding: 4px 12px;
+  font-size: var(--su-font-size-small);
+  font-weight: var(--su-font-weight-bold);
+  box-shadow: var(--su-shadow-xs);
+  transform: rotate(-1deg);
+}
+
+.home-quick-start__title {
+  font-size: clamp(28px, 3.4vw, 40px);
+  margin: 0;
+  font-weight: var(--su-font-weight-bold);
+  color: var(--su-ink-primary);
+  line-height: var(--su-line-height-tight);
+}
+
+.home-quick-start__subtitle {
+  margin: 0;
+  color: var(--su-ink-muted);
+  font-size: var(--su-font-size-body);
+}
+
+/* ---- Grid -------------------------------------------------------- */
+
+.home-quick-start__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: home-quick-start;
+}
+
+.home-quick-start__card {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid var(--su-ink-primary);
+  border-radius: var(--su-radius-card);
+  box-shadow: var(--su-shadow-md);
+  padding: 22px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition:
+    transform var(--su-duration-normal, 200ms) ease,
+    box-shadow var(--su-duration-normal, 200ms) ease;
+}
+
+.home-quick-start__card:hover {
+  /* Compose with the inline tilt: subtle lift on hover. */
+  transform: translateY(-3px) rotate(0deg) !important;
+  box-shadow: var(--su-shadow-lg);
+}
+
+.home-quick-start__step-badge {
+  position: absolute;
+  top: -14px;
+  left: 16px;
+  width: 32px;
+  height: 32px;
+  background: var(--su-note-yellow);
+  border: 1.5px solid var(--su-ink-primary);
+  border-radius: var(--su-radius-tag);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--su-font-weight-bold);
+  font-size: var(--su-font-size-body);
+  box-shadow: var(--su-shadow-xs);
+}
+
+/* The fourth card uses a red highlight badge for visual rhythm. */
+.home-quick-start__card:nth-child(4) .home-quick-start__step-badge {
+  background: var(--su-color-danger);
+  color: #ffffff;
+}
+
+.home-quick-start__step-title {
+  margin: 6px 0 0;
+  font-size: var(--su-font-size-h3);
+  font-weight: var(--su-font-weight-bold);
+}
+
+.home-quick-start__code {
+  background: #fffdf3;
+  border: 1.2px dashed var(--su-ink-primary);
+  border-radius: var(--su-radius-tag);
+  padding: 10px 12px;
+  margin: 0;
+  font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--su-ink-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+.home-quick-start__code code {
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.home-quick-start__step-desc {
+  margin: 0;
+  color: var(--su-ink-muted);
+  font-size: var(--su-font-size-small);
+  line-height: var(--su-line-height-loose);
+}
+
+/* =====================================================================
+   Responsive
+   ===================================================================== */
+
+@media (max-width: 1100px) {
+  .home-quick-start__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .home-quick-start__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-quick-start__card {
+    transform: none !important;
+  }
+}

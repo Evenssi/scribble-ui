@@ -1,0 +1,359 @@
+/* =====================================================================
+   HomeHero — landing hero, full-bleed
+   The outer section spans 100% of the marketing viewport; the inner
+   `.home-hero__inner` clamps the readable copy + sticky-note wall to
+   `--home-content-max` (1280px by default) so the design matches the
+   1440-wide Ardot mockup at 1:1 on a 1440 viewport.
+   ===================================================================== */
+
+.home-hero {
+  position: relative;
+  padding: 64px 0 48px;
+}
+
+.home-hero__inner {
+  max-width: var(--home-content-max);
+  margin-inline: auto;
+  padding-inline: var(--home-gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+
+.home-hero__left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* ---- Badge -------------------------------------------------------- */
+
+.home-hero__badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  font-size: var(--su-font-size-small);
+  font-weight: var(--su-font-weight-medium);
+  background: var(--su-note-yellow);
+  border: 1.5px solid var(--su-ink-primary);
+  border-radius: var(--su-radius-tag);
+  box-shadow: var(--su-shadow-xs);
+  transform: rotate(-1deg);
+}
+
+.home-hero__badge-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--su-color-danger);
+  border-radius: 50%;
+  border: 1.5px solid var(--su-ink-primary);
+}
+
+/* ---- Title -------------------------------------------------------- */
+
+.home-hero__title {
+  font-size: clamp(40px, 5.2vw, 72px);
+  line-height: var(--su-line-height-tight);
+  margin: 0;
+  font-weight: var(--su-font-weight-bold);
+  color: var(--su-ink-primary);
+  letter-spacing: -0.5px;
+}
+
+.home-hero__title-accent {
+  position: relative;
+  display: inline-block;
+  margin: 0 4px;
+  color: var(--su-color-danger);
+  white-space: nowrap;
+}
+
+.home-hero__title-underline {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  height: 6px;
+  background: var(--su-note-yellow);
+  z-index: -1;
+  border-radius: 4px 8px 6px 10px;
+  transform: rotate(-0.6deg);
+}
+
+/* ---- Tagline / Meta ---------------------------------------------- */
+
+.home-hero__tagline {
+  font-size: var(--su-font-size-h3);
+  line-height: var(--su-line-height-loose);
+  color: var(--su-ink-muted);
+  margin: 0;
+  max-width: 540px;
+}
+
+.home-hero__meta {
+  font-size: var(--su-font-size-small);
+  color: var(--su-ink-faint);
+  margin: 6px 0 0;
+}
+
+/* ---- CTA row ----------------------------------------------------- */
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.home-hero__cta-link {
+  text-decoration: none;
+  display: inline-flex;
+}
+
+/* ---- Install command -------------------------------------------- */
+
+.home-hero__install {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+  padding: 8px 14px;
+  background: #ffffff;
+  border: 1.5px solid var(--su-ink-primary);
+  border-radius: var(--su-radius-tag);
+  box-shadow: var(--su-shadow-sm);
+  margin-top: 4px;
+}
+
+.home-hero__install-code {
+  font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 14px;
+  color: var(--su-ink-primary);
+  background: transparent;
+  padding: 0;
+}
+
+.home-hero__install-hint {
+  font-size: 12px;
+  color: var(--su-ink-faint);
+  padding-left: 12px;
+  border-left: 1.5px dashed var(--su-ink-faint);
+}
+
+/* =====================================================================
+   Sticky-note wall (right column)
+   ---------------------------------------------------------------------
+   The frame uses `aspect-ratio` so the absolute notes inside it scale
+   proportionally with the column width. Each note's position is given
+   in % so they never overlap the way pixel-only `top`/`left` did
+   before.
+   ===================================================================== */
+
+.home-hero__right {
+  position: relative;
+  width: 100%;
+  /* Roughly 520 / 600 — slightly taller than wide so the bottom switch
+     slab has somewhere to sit. */
+  aspect-ratio: 6 / 5;
+  min-height: 480px;
+}
+
+.home-hero__sticky {
+  position: absolute;
+  transition: transform var(--su-duration-normal, 200ms) ease;
+}
+
+/* 1 — Save Draft button (top-left). */
+.home-hero__sticky--draft {
+  top: 4%;
+  left: 4%;
+  transform: rotate(-3deg);
+  z-index: 4;
+}
+
+/* 2 — Save-success toast (top-right). White paper card. */
+.home-hero__sticky--toast {
+  top: 0%;
+  right: 0%;
+  width: clamp(220px, 22vw, 260px);
+  background: #ffffff;
+  border: 1.5px solid var(--su-ink-primary);
+  border-radius: var(--su-radius-card);
+  padding: 12px 14px;
+  box-shadow: var(--su-shadow-md);
+  transform: rotate(2deg);
+  z-index: 3;
+}
+
+.home-hero__toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-hero__toast-check {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px 10px 6px 12px;
+  background: var(--su-color-brand-soft);
+  border: 1.5px solid var(--su-ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--su-font-weight-bold);
+  color: var(--su-color-brand-deep);
+  flex-shrink: 0;
+}
+
+.home-hero__toast-title {
+  font-weight: var(--su-font-weight-bold);
+  font-size: var(--su-font-size-body);
+}
+
+.home-hero__toast-body {
+  font-size: var(--su-font-size-small);
+  color: var(--su-ink-muted);
+  margin-top: 2px;
+}
+
+/* 3 — Weekly report Card (middle-left). Real <Card variant="note">,
+       so its styling (paper-yellow, asymmetric corners, hard shadow)
+       comes from the package. The masking tape is decorative CSS only. */
+.home-hero__sticky--card {
+  top: 38%;
+  left: 0%;
+  width: clamp(220px, 22vw, 260px);
+  transform: rotate(-2.5deg);
+  z-index: 5;
+}
+
+.home-hero__card {
+  /* Override Card's default white paper to keep the yellow tint when
+     mixed with our wall background. The note variant already supplies
+     the right border + shadow. */
+  width: 100%;
+}
+
+.home-hero__tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+  width: 80px;
+  height: 22px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 224, 178, 0.95),
+      rgba(255, 224, 178, 0.95) 8px,
+      rgba(255, 209, 153, 0.95) 8px,
+      rgba(255, 209, 153, 0.95) 16px
+    );
+  border: 1px dashed rgba(0, 0, 0, 0.25);
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.home-hero__card-title {
+  font-weight: var(--su-font-weight-bold);
+  font-size: var(--su-font-size-h3);
+  color: var(--su-ink-primary);
+  margin-bottom: 8px;
+}
+
+.home-hero__card-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--su-font-size-small);
+  color: var(--su-ink-primary);
+  line-height: var(--su-line-height-loose);
+}
+
+/* 4 — # new · Tooltip tag (middle-right). */
+.home-hero__sticky--tag {
+  top: 50%;
+  right: 6%;
+  transform: rotate(3deg);
+  z-index: 3;
+}
+
+/* 5 — Dark switch slab (bottom-right). */
+.home-hero__sticky--switch {
+  bottom: 6%;
+  right: 4%;
+  background: var(--su-ink-primary);
+  border: 1.5px solid var(--su-ink-primary);
+  border-radius: var(--su-radius-card);
+  padding: 18px 22px;
+  box-shadow: var(--su-shadow-md);
+  transform: rotate(-1.5deg);
+  z-index: 4;
+}
+
+/* =====================================================================
+   Responsive
+   ---------------------------------------------------------------------
+   On smaller widths the absolute layout would crowd, so we collapse
+   the right column to a horizontal flex stack — the notes still tilt,
+   but flow naturally instead of overlapping.
+   ===================================================================== */
+
+@media (max-width: 1100px) {
+  .home-hero__inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .home-hero__right {
+    aspect-ratio: auto;
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+    align-items: stretch;
+    padding: 16px 0;
+  }
+
+  .home-hero__sticky {
+    position: static;
+    transform: none;
+  }
+
+  .home-hero__sticky--draft,
+  .home-hero__sticky--toast,
+  .home-hero__sticky--card,
+  .home-hero__sticky--tag,
+  .home-hero__sticky--switch {
+    transform: rotate(-1.5deg);
+  }
+
+  .home-hero__sticky--toast,
+  .home-hero__sticky--card {
+    width: clamp(220px, 32vw, 280px);
+  }
+}
+
+@media (max-width: 600px) {
+  .home-hero {
+    padding: 40px 0 24px;
+  }
+
+  .home-hero__title {
+    font-size: 36px;
+  }
+
+  .home-hero__right {
+    /* Hide the wall on very small screens — copy + CTAs are the
+       priority on mobile. */
+    display: none;
+  }
+}

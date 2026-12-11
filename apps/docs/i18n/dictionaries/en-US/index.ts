@@ -118,6 +118,190 @@ export const enUS: Dictionary = {
       toast: { name: 'Toast', desc: '— imperative notifications with 6 placements, hover-pause and variants.' },
       tooltip: { name: 'Tooltip', desc: '— portalled bubble with hover + focus triggers, auto-flip and click toggle.' },
     },
+
+    hero: {
+      badge: 'v0.4 · 35 hand-drawn components shipped',
+      titleLine1: 'A React UI kit',
+      titleAccent: 'with the wobble',
+      titleLine2: 'left in.',
+      tagline:
+        'Paper background, ink strokes, hard offset shadows. So your prototypes and internal tools stop looking like the same Material trio. Zero runtime, token-driven, SSR friendly.',
+      ctaPrimary: 'Get Started',
+      ctaSecondary: 'Browse Components',
+      installCommand: 'pnpm add scribble-ui',
+      installCopyHint: 'Copy',
+      meta: 'MIT · React 18+ · Tree-shakable · Zero runtime',
+      stickyDraftLabel: 'Save Draft',
+      stickyToastTitle: 'Saved!',
+      stickyToastBody: 'Draft tucked away. Go grab lunch.',
+      stickyCardTitle: 'Weekly · W22',
+      stickyCardBody1: '1. Refactor Modal API',
+      stickyCardBody2: '2. Fix ToC scroll-spy',
+      stickyCardBody3: '3. Redraw the logo (it lives here)',
+      stickyTagPrefix: '# new ·',
+      stickyTagName: 'Tooltip',
+    },
+
+    quickStart: {
+      kicker: 'Quick Start',
+      title: 'Four steps. No 3000-word README.',
+      subtitle: 'From install to first button in roughly one cup of coffee.',
+      steps: {
+        install: {
+          stepLabel: '1',
+          title: 'Install',
+          code: '$ pnpm add scribble-ui',
+          description: 'npm / yarn / bun all work. Requires React 18+.',
+        },
+        tokens: {
+          stepLabel: '2',
+          title: 'Wire up tokens',
+          code: "import 'scribble-ui/styles/tokens.css';\nimport 'scribble-ui/styles/components.css';",
+          description: 'Two CSS imports. Theming runs through CSS variables.',
+        },
+        filters: {
+          stepLabel: '3',
+          title: 'Mount the SVG filters',
+          code: '<HandDrawnFilters />',
+          description: 'Drop in once at the app root. Global, only need one.',
+        },
+        draw: {
+          stepLabel: '4',
+          title: 'Start drawing',
+          code: '<Button variant="primary">Hi</Button>',
+          description: 'Pick any component and use it. Add a smile while you are at it.',
+        },
+      },
+    },
+
+    why: {
+      kicker: 'Why scribble-ui',
+      title: 'Not another shadowed Material clone',
+      subtitle:
+        'Built so prototypes, internal tools and design resources stop feeling "serious but boring". Bring the human back in.',
+      cards: {
+        craft: {
+          title: 'Crafted, hand-tuned, on purpose',
+          body: 'Every border is hand-tuned via SVG turbulence; shadows are hard offsets, not gaussian blurs; rotation amounts are dialled in by hand.',
+        },
+        zeroRuntime: {
+          title: 'Zero runtime — just CSS and one SVG',
+          body: 'All styling rides on CSS variables and one SVG filter. Zero runtime cost. Your existing theme is not hijacked — it just gets one more option.',
+        },
+        production: {
+          title: 'i18n / SSR / Tree-shake all online',
+          body: 'Built-in EN/ZH dictionaries, Next.js App Router friendly, ESM tree-shake on demand. Safe to ship to production.',
+        },
+      },
+    },
+
+    showcase: {
+      kicker: '// Components',
+      title: '35+ components, grab the ones you need',
+      subtitle: 'Each one ships with sticky-note yellow, ink-black borders and a touch of jitter. Copy and use.',
+      filters: {
+        all: 'All (35)',
+        dataEntry: 'Data Entry',
+        feedback: 'Feedback',
+        navigation: 'Navigation',
+        overlay: 'Overlay',
+        layout: 'Layout',
+      },
+      previews: {
+        button: {
+          title: 'Button',
+          description: '4 variants × 3 sizes, with a loading state.',
+          demoLabel: 'Click me',
+        },
+        input: {
+          title: 'Input',
+          description: 'Controlled & uncontrolled, with clear and error states.',
+          demoPlaceholder: 'Drop your name…',
+        },
+        toast: {
+          title: 'Toast',
+          description: '4 statuses, stacked animation, auto-dismiss.',
+          demoMessage: 'Saved',
+        },
+        modal: {
+          title: 'Modal',
+          description: 'Click / ESC close, focus trap, stackable.',
+          demoTitle: 'Are you sure?',
+          demoBody: 'Take one more look.',
+        },
+        tabs: {
+          title: 'Tabs',
+          description: 'Controlled / uncontrolled, arrow-key navigation.',
+          tab1: 'Preview',
+          tab2: 'Edit',
+        },
+        tooltip: {
+          title: 'Tooltip',
+          description: 'Smart flipping, delayed show, pointer arrow.',
+          demoLabel: 'Heads up',
+        },
+        switch: {
+          title: 'Switch',
+          description: 'Controlled / uncontrolled, with a tiny bounce on toggle.',
+        },
+        card: {
+          title: 'Card',
+          description: 'Header / Body / Footer slots, supports tape decals.',
+          demoTitle: 'Today\u2019s note',
+          demoBody: 'Weather is fine.',
+        },
+        select: {
+          title: 'Select',
+          description: 'Dropdown with search and keyboard typeahead.',
+          demoPlaceholder: 'Pick a color…',
+        },
+        drawer: {
+          title: 'Drawer',
+          description: 'Side-anchored panel, scrim background, gesture support.',
+          demoLabel: 'Menu',
+        },
+        breadcrumb: {
+          title: 'Breadcrumb',
+          description: 'Hierarchical trail with custom separators.',
+          demoHome: 'Home',
+          demoComponents: 'Components',
+          demoCurrent: 'Button',
+        },
+        avatar: {
+          title: 'Avatar',
+          description: 'Image avatar / initials / stacked group.',
+        },
+      },
+      viewAll: 'See all 35 components →',
+    },
+
+    footer: {
+      brandTagline:
+        'A hand-drawn React UI library. Sticky-note yellow + asymmetric corners + hard offset shadows.',
+      license: 'Open · Free · MIT License',
+      docs: {
+        title: 'Docs',
+        quickStart: 'Quick Start',
+        components: 'Components',
+        theming: 'Theming',
+        changelog: 'Changelog',
+      },
+      community: {
+        title: 'Community',
+        github: 'GitHub',
+        issues: 'Issues',
+        discussions: 'Discussions',
+        contribute: 'Contributing',
+      },
+      more: {
+        title: 'More',
+        releases: 'Releases',
+        designKit: 'Design Kit',
+        friends: 'Friends',
+      },
+      copyright: '© 2026 scribble-ui · Drawn by a designer + an engineer in a coffee shop.',
+      madeWith: 'Hand-drawn ❤ on a yellow notepad',
+    },
   },
 
   components: {

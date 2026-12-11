@@ -1,0 +1,550 @@
+/* =====================================================================
+   HomeShowcase — filterable mini-preview gallery
+   ===================================================================== */
+
+.home-showcase {
+  padding: 64px 0;
+}
+
+.home-showcase__inner {
+  max-width: var(--home-content-max);
+  margin-inline: auto;
+  padding-inline: var(--home-gutter);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.home-showcase__head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  text-align: center;
+}
+
+.home-showcase__kicker {
+  font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+  font-size: var(--su-font-size-small);
+  color: var(--su-color-warning);
+  letter-spacing: 0.04em;
+}
+
+.home-showcase__title {
+  font-size: clamp(28px, 3.4vw, 40px);
+  margin: 0;
+  font-weight: var(--su-font-weight-bold);
+  line-height: var(--su-line-height-tight);
+}
+
+.home-showcase__subtitle {
+  margin: 0;
+  color: var(--su-ink-muted);
+  font-size: var(--su-font-size-body);
+  max-width: 600px;
+}
+
+/* ---- Filter chips ----------------------------------------------- */
+
+.home-showcase__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.home-showcase__chip {
+  appearance: none;
+  background: #ffffff;
+  border: 1.5px dashed var(--su-ink-primary);
+  border-radius: var(--su-radius-tag);
+  padding: 6px 14px;
+  font-size: var(--su-font-size-small);
+  font-weight: var(--su-font-weight-medium);
+  color: var(--su-ink-primary);
+  cursor: pointer;
+  transition:
+    transform var(--su-duration-fast, 100ms) ease,
+    background var(--su-duration-fast, 100ms) ease,
+    box-shadow var(--su-duration-fast, 100ms) ease;
+  font-family: inherit;
+}
+
+.home-showcase__chip:hover {
+  background: var(--su-note-yellow);
+  transform: translateY(-1px);
+  box-shadow: var(--su-shadow-xs);
+}
+
+.home-showcase__chip--active {
+  background: var(--su-ink-primary);
+  color: #ffffff;
+  border-style: solid;
+  box-shadow: var(--su-shadow-sm);
+}
+
+.home-showcase__chip--active:hover {
+  background: var(--su-ink-primary);
+}
+
+/* ---- Card grid -------------------------------------------------- */
+
+.home-showcase__grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.home-showcase__card {
+  background: #ffffff;
+  border: 1.5px solid var(--su-ink-primary);
+  border-radius: var(--su-radius-card);
+  box-shadow: var(--su-shadow-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* Prevent inner content (Input, Select, Card) from forcing the card
+     to grow horizontally past its grid cell. */
+  min-width: 0;
+  transition:
+    transform var(--su-duration-normal, 200ms) ease,
+    box-shadow var(--su-duration-normal, 200ms) ease;
+}
+
+.home-showcase__card:hover {
+  transform: translateY(-4px) rotate(0deg) !important;
+  box-shadow: var(--su-shadow-xl);
+}
+
+.home-showcase__preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Reserve enough vertical room for the larger mocks (Modal/Drawer)
+     while keeping a consistent baseline across the whole grid. */
+  min-height: 120px;
+  background: #fffdf3;
+  border: 1.2px dashed var(--su-color-warning);
+  border-radius: var(--su-radius-tag);
+  padding: 14px;
+  /* Hard clip so any component that decides to overflow (e.g. Tooltip
+     mock's bubble at the top) is caught visually inside the frame. */
+  overflow: hidden;
+  /* Children should never escape; keep them as inert visuals so links
+     in mocks don't accidentally hijack tab order / clicks. */
+  pointer-events: none;
+  /* Reserve room for the inner `.home-showcase__demo-stack` to flex. */
+  position: relative;
+}
+
+.home-showcase__demo-stack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* When the demo is "block-level" (Input / Select / Card / Tabs) we want
+   it to take 100% of the preview width and stretch instead of just
+   sitting centred at intrinsic width — that's what kept overflowing
+   before. */
+.home-showcase__demo--block {
+  align-items: stretch;
+  flex-direction: column;
+}
+
+.home-showcase__demo--block > * {
+  width: 100%;
+  min-width: 0;
+}
+
+.home-showcase__demo--switch {
+  /* Switch already has hand-drawn styling — just give it room. */
+  padding: 4px;
+}
+
+.home-showcase__demo-card {
+  /* The note-card variant inside a preview should fill the frame
+     width but not stretch its asymmetric border-radius. */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--su-font-size-small);
+}
+
+.home-showcase__demo--bc {
+  font-size: var(--su-font-size-small);
+  width: 100%;
+  overflow: hidden;
+}
+
+.home-showcase__demo--avatar {
+  /* Avatars overlap to convey "stacked" group. */
+  display: inline-flex;
+}
+
+.home-showcase__demo--avatar > * + * {
+  margin-left: -10px;
+}
+
+/* =====================================================================
+   Static visual mocks
+   ---------------------------------------------------------------------
+   Each mock copies the visual language of its real counterpart but
+   renders inside the preview frame instead of using portals.
+   ===================================================================== */
+
+/* =====================================================================
+   Toast mock — faithful to <Toast variant="success" />
+   ---------------------------------------------------------------------
+   Real Toast (packages/core/src/components/Toast/Toast.css) is:
+     - paper background (`--su-bg-paper` = #ffffff)
+     - 2px solid `--su-ink-primary` border
+     - asymmetric radius `--su-radius-card` (12 14 10 16)
+     - hard-offset shadow `--su-shadow-md` (3 3 0 ink)
+     - **6px colored ribbon on the LEFT edge** (variant strip)
+     - hand-wobble filter `url(#su-hand-c)` (HandDrawnFilters mounted
+       globally in [locale]/layout.tsx so the url() resolves)
+   ===================================================================== */
+
+.home-showcase__mock-toast {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--su-space-2);
+  background: var(--su-bg-paper);
+  border: var(--su-stroke-default) solid var(--su-ink-primary);
+  border-radius: var(--su-radius-card);
+  box-shadow: var(--su-shadow-md);
+  padding: 10px 12px 10px 18px; /* extra left for the ribbon */
+  font-family: var(--su-font-family-hand);
+  font-size: var(--su-font-size-small);
+  color: var(--su-ink-primary);
+  max-width: 100%;
+  filter: url(#su-hand-c);
+}
+
+/* The 6px variant strip on the left edge — defining feature of Toast. */
+.home-showcase__mock-toast::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--su-color-success);
+  border-top-left-radius: inherit;
+  border-bottom-left-radius: inherit;
+}
+
+.home-showcase__mock-toast-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  font-size: 1.1em;
+  line-height: 1;
+  color: var(--su-color-brand-deep);
+  font-weight: var(--su-font-weight-bold);
+  flex-shrink: 0;
+  filter: none;
+}
+
+.home-showcase__mock-toast-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: var(--su-line-height-normal);
+}
+
+.home-showcase__mock-toast-close {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--su-ink-muted);
+  filter: none;
+}
+
+/* =====================================================================
+   Tooltip mock — faithful to <Tooltip placement="top" />
+   ---------------------------------------------------------------------
+   Real Tooltip (packages/core/src/components/Tooltip/Tooltip.css) is:
+     - paper background `--su-bg-paper` (NOT inverted dark!)
+     - 1.5px solid `--su-ink-primary` border
+     - small radius `--su-radius-tag` (8px)
+     - `--su-shadow-sm` (2 2 0 ink)
+     - hand-wobble filter `url(#su-hand-c)` on the bubble + a slightly
+       stronger `url(#su-hand-b)` on the arrow (the "scribble seam")
+     - the arrow is an 8x8 square rotated ~43° tucked at the bottom
+       edge with 5px past the border, paper-filled w/ same border so
+       the seam reads as hand-drawn
+   ===================================================================== */
+
+.home-showcase__mock-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.home-showcase__mock-tooltip-bubble {
+  position: relative;
+  background: var(--su-bg-paper);
+  color: var(--su-ink-primary);
+  font-family: var(--su-font-family-hand);
+  font-size: var(--su-font-size-small);
+  line-height: var(--su-line-height-normal);
+  padding: var(--su-space-2) var(--su-space-3);
+  border: var(--su-stroke-thin) solid var(--su-ink-primary);
+  border-radius: var(--su-radius-tag);
+  box-shadow: var(--su-shadow-sm);
+  white-space: nowrap;
+  filter: url(#su-hand-c);
+  /* Establish stacking context so the buried half of the arrow is
+     hidden behind the paper fill (same trick as the real component). */
+  z-index: 1;
+}
+
+/* Arrow — 8x8 square rotated ~43° tucked beneath the bubble. */
+.home-showcase__mock-tooltip-tail {
+  position: absolute;
+  /* Sit half-below the bubble so the diamond's bottom tip pokes out.
+     -5px matches the real Tooltip's geometry. */
+  bottom: -5px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  background: var(--su-bg-paper);
+  border: var(--su-stroke-thin) solid var(--su-ink-primary);
+  transform: rotate(43deg);
+  /* Behind the bubble so the buried half is covered by paper fill. */
+  z-index: 0;
+  /* Slightly stronger wobble than the bubble — the "scribble seam". */
+  filter: url(#su-hand-b);
+}
+
+.home-showcase__mock-tooltip-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--su-note-yellow);
+  border: var(--su-stroke-thin) solid var(--su-ink-primary);
+  box-shadow: var(--su-shadow-xs);
+  font-weight: var(--su-font-weight-bold);
+  font-size: var(--su-font-size-small);
+  font-family: var(--su-font-family-hand);
+  color: var(--su-ink-primary);
+}
+
+/* =====================================================================
+   Modal mock — faithful to <Modal size="sm" />
+   ---------------------------------------------------------------------
+   Real Modal is paper bg, 2px solid border, `--su-radius-panel`
+   (20 24 18 22), `--su-shadow-md` at sm size, header w/ dashed
+   bottom border + an absolute close button top-right (no
+   "traffic light dots" — that was a wrong visual metaphor).
+   ===================================================================== */
+
+.home-showcase__mock-modal {
+  position: relative;
+  background: var(--su-bg-paper);
+  border: var(--su-stroke-default) solid var(--su-ink-primary);
+  border-radius: var(--su-radius-panel);
+  box-shadow: var(--su-shadow-md);
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--su-space-2);
+  width: 88%;
+  max-width: 220px;
+  font-family: var(--su-font-family-hand);
+  filter: url(#su-hand-c);
+}
+
+/* Close button at top-right (matches real .su-modal__close). */
+.home-showcase__mock-modal-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--su-ink-muted);
+  filter: none;
+}
+
+/* Header with dashed bottom-border (matches real .su-modal__header). */
+.home-showcase__mock-modal-title {
+  font-size: var(--su-font-size-small);
+  font-weight: var(--su-font-weight-bold);
+  color: var(--su-ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 22px; /* leave room for ✕ */
+  padding-bottom: var(--su-space-2);
+  border-bottom: var(--su-stroke-thin) dashed var(--su-ink-muted);
+  line-height: var(--su-line-height-tight);
+}
+
+.home-showcase__mock-modal-body {
+  font-size: 12px;
+  color: var(--su-ink-muted);
+  line-height: var(--su-line-height-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =====================================================================
+   Drawer mock — faithful to <Drawer placement="right" />
+   ---------------------------------------------------------------------
+   Real Drawer is a paper panel anchored to one edge: paper bg, 2px
+   solid border, `--su-radius-panel` on the OUTER three corners but
+   the edge that touches the viewport has flat (0) corners. Right-
+   placed → `border-radius: 12px 0 0 10px` plus dashed bottom-border
+   header.
+   ===================================================================== */
+
+.home-showcase__mock-drawer {
+  position: relative;
+  width: 100%;
+  height: 96px;
+  border: var(--su-stroke-thin) dashed var(--su-ink-faint);
+  border-radius: var(--su-radius-tag);
+  overflow: hidden;
+  background: var(--su-bg-canvas);
+}
+
+/* Faux scrim behind the drawer panel. */
+.home-showcase__mock-drawer-page {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 30, 30, 0.18);
+}
+
+/* The drawer panel itself, anchored flush against the right edge.
+   Border-radius matches real .su-drawer--right (flat right edge). */
+.home-showcase__mock-drawer-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 60%;
+  background: var(--su-bg-paper);
+  border: var(--su-stroke-default) solid var(--su-ink-primary);
+  border-radius: 12px 0 0 10px;
+  box-shadow: var(--su-shadow-md);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--su-font-family-hand);
+  filter: url(#su-hand-c);
+}
+
+/* Drawer header label with dashed bottom-border (matches the
+   dashed-border header convention shared by Modal/Drawer). */
+.home-showcase__mock-drawer-label {
+  font-size: 12px;
+  font-weight: var(--su-font-weight-bold);
+  color: var(--su-ink-primary);
+  padding-bottom: 4px;
+  border-bottom: var(--su-stroke-thin) dashed var(--su-ink-muted);
+  line-height: var(--su-line-height-tight);
+}
+
+.home-showcase__mock-drawer-row {
+  height: 6px;
+  border-radius: 4px;
+  background: rgba(30, 30, 30, 0.16);
+}
+
+.home-showcase__mock-drawer-row:last-child {
+  width: 60%;
+}
+
+/* Legacy handle class kept as no-op so existing JSX won't break if it
+   still renders the element. The drawer mock no longer shows a
+   "drag handle" — real Drawer doesn't have one either. */
+.home-showcase__mock-drawer-handle {
+  display: none;
+}
+
+/* ---- Card title / desc ----------------------------------------- */
+
+.home-showcase__card-title {
+  margin: 0;
+  font-size: var(--su-font-size-h3);
+  font-weight: var(--su-font-weight-bold);
+}
+
+.home-showcase__card-desc {
+  margin: 0;
+  font-size: var(--su-font-size-small);
+  color: var(--su-ink-muted);
+  line-height: var(--su-line-height-loose);
+}
+
+/* ---- View All --------------------------------------------------- */
+
+.home-showcase__view-all-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.home-showcase__view-all {
+  text-decoration: none;
+  display: inline-flex;
+}
+
+/* =====================================================================
+   Responsive
+   ===================================================================== */
+
+@media (max-width: 1280px) {
+  .home-showcase__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .home-showcase__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .home-showcase__grid {
+    grid-template-columns: 1fr;
+  }
+  .home-showcase__card {
+    transform: none !important;
+  }
+}

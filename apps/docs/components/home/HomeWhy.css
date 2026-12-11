@@ -1,0 +1,145 @@
+/* =====================================================================
+   HomeWhy — three large feature cards with sticky-tape decals
+   ===================================================================== */
+
+.home-why {
+  padding: 64px 0;
+  /* Slightly different paper tone makes the section read as its own
+     scene against the neighbouring sections (which sit on #FFFBEB). */
+  background: #fff7d9;
+  border-block: 2px dashed rgba(15, 23, 42, 0.18);
+}
+
+.home-why__inner {
+  max-width: var(--home-content-max);
+  margin-inline: auto;
+  padding-inline: var(--home-gutter);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.home-why__head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  max-width: 720px;
+}
+
+.home-why__kicker {
+  display: inline-block;
+  background: var(--su-note-yellow);
+  border: 1.5px solid var(--su-ink-primary);
+  border-radius: var(--su-radius-tag);
+  padding: 4px 12px;
+  font-size: var(--su-font-size-small);
+  font-weight: var(--su-font-weight-bold);
+  box-shadow: var(--su-shadow-xs);
+  transform: rotate(-1deg);
+}
+
+.home-why__title {
+  font-size: clamp(28px, 3.4vw, 40px);
+  margin: 0;
+  font-weight: var(--su-font-weight-bold);
+  color: var(--su-ink-primary);
+  line-height: var(--su-line-height-tight);
+}
+
+.home-why__subtitle {
+  margin: 0;
+  color: var(--su-ink-muted);
+  font-size: var(--su-font-size-body);
+  line-height: var(--su-line-height-loose);
+}
+
+/* ---- Grid -------------------------------------------------------- */
+
+.home-why__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.home-why__card {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid var(--su-ink-primary);
+  border-radius: var(--su-radius-card);
+  box-shadow: var(--su-shadow-md);
+  padding: 28px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition:
+    transform var(--su-duration-normal, 200ms) ease,
+    box-shadow var(--su-duration-normal, 200ms) ease;
+}
+
+.home-why__card:hover {
+  transform: translateY(-4px) rotate(0deg) !important;
+  box-shadow: var(--su-shadow-xl);
+}
+
+.home-why__tape {
+  position: absolute;
+  top: -10px;
+  left: 24px;
+  width: 70px;
+  height: 18px;
+  background: rgba(255, 224, 178, 0.85);
+  border: 1px dashed rgba(0, 0, 0, 0.25);
+  transform: rotate(-3deg);
+}
+
+.home-why__card:nth-child(2) .home-why__tape {
+  background: rgba(187, 222, 251, 0.85);
+  left: auto;
+  right: 24px;
+  transform: rotate(4deg);
+}
+
+.home-why__card:nth-child(3) .home-why__tape {
+  background: rgba(178, 223, 219, 0.85);
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.home-why__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--su-radius-tag);
+  border: 1.5px solid var(--su-ink-primary);
+  color: var(--su-ink-primary);
+}
+
+.home-why__card-title {
+  margin: 6px 0 0;
+  font-size: var(--su-font-size-h3);
+  font-weight: var(--su-font-weight-bold);
+  color: var(--su-ink-primary);
+}
+
+.home-why__card-body {
+  margin: 0;
+  color: var(--su-ink-muted);
+  font-size: var(--su-font-size-body);
+  line-height: var(--su-line-height-loose);
+}
+
+/* =====================================================================
+   Responsive
+   ===================================================================== */
+
+@media (max-width: 1100px) {
+  .home-why__grid {
+    grid-template-columns: 1fr;
+  }
+  .home-why__card {
+    transform: none !important;
+  }
+}
