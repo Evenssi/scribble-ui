@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Textarea } from 'scribble-ui';
+import { Textarea } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -102,7 +102,7 @@ export function TextareaDocClient({ t }: { t: ComponentDoc }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Textarea } from 'scribble-ui';
+          <code>{`import { Textarea } from 'scribble-ui-react';
 
 export function Example() {
   const [value, setValue] = useState('');

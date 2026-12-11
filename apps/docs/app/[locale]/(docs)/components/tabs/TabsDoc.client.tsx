@@ -8,7 +8,7 @@ import {
   TabPanel,
   TabPanels,
   Tabs,
-} from 'scribble-ui';
+} from 'scribble-ui-react';
 
 import type { TabsDoc } from '../../../../../i18n/dictionaries/zh-CN/components/tabs';
 
@@ -293,7 +293,7 @@ export function TabsDocClient({ t: tBase }: { t: unknown }) {
   Tab,
   TabPanels,
   TabPanel,
-} from 'scribble-ui';
+} from 'scribble-ui-react';
 
 export function Example() {
   const [value, setValue] = useState('paper');

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button, Popover } from 'scribble-ui';
+import { Button, Popover } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -211,7 +211,7 @@ export function PopoverDocClient({ t }: { t: ComponentDoc }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Button, Popover } from 'scribble-ui';
+          <code>{`import { Button, Popover } from 'scribble-ui-react';
 
 // Basic — click to open, click-outside or Esc to close.
 <Popover content={<p>Hi! I'm interactive.</p>}>

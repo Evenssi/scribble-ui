@@ -30,18 +30,18 @@
 ## 安装
 
 ```bash
-npm install scribble-ui
+npm install scribble-ui-react
 # 或
-pnpm add scribble-ui
+pnpm add scribble-ui-react
 # 或
-yarn add scribble-ui
+yarn add scribble-ui-react
 ```
 
 在应用入口**只引入一次**基础样式：
 
 ```ts
-import 'scribble-ui/styles/tokens.css';     // 含极简 reset，会自动 @import './reset.css'
-import 'scribble-ui/styles/components.css';
+import 'scribble-ui-react/styles/tokens.css';     // 含极简 reset，会自动 @import './reset.css'
+import 'scribble-ui-react/styles/components.css';
 ```
 
 > ℹ️ `tokens.css` 顶部已 `@import` 了一份**极简 reset**（仅 `box-sizing` / 按钮重置等约 20 行），无需单独引入 `reset.css`。如果你的项目已经使用了 Tailwind Preflight、modern-normalize 或自家的 reset，scribble-ui 的 reset 会和它们和平共存（同样规则会被后者覆盖）。
@@ -49,7 +49,7 @@ import 'scribble-ui/styles/components.css';
 然后在应用根节点**只挂载一次** `<HandDrawnFilters />` —— 所有组件都通过 URL 引用滤镜 `id`，SVG `<defs>` 必须存在于 DOM 中：
 
 ```tsx
-import { HandDrawnFilters } from 'scribble-ui';
+import { HandDrawnFilters } from 'scribble-ui-react';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 ### 1. Button
 
 ```tsx
-import { Button } from 'scribble-ui';
+import { Button } from 'scribble-ui-react';
 
 <Button variant="primary" size="md" onClick={() => alert('hi')}>
   点我试试
@@ -81,7 +81,7 @@ import { Button } from 'scribble-ui';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Form, Input, Button } from 'scribble-ui';
+import { Form, Input, Button } from 'scribble-ui-react';
 
 const schema = z.object({
   email: z.string().email('请输入合法的邮箱'),
@@ -129,7 +129,7 @@ export function SignUp() {
 
 ```tsx
 import { useState } from 'react';
-import { Button, Modal } from 'scribble-ui';
+import { Button, Modal } from 'scribble-ui-react';
 
 export function ConfirmDelete() {
   const [open, setOpen] = useState(false);

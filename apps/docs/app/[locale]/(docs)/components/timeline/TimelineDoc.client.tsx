@@ -1,6 +1,6 @@
 'use client';
 
-import { Timeline } from 'scribble-ui';
+import { Timeline } from 'scribble-ui-react';
 
 import type { TimelineDoc } from '../../../../../i18n/dictionaries/zh-CN/components/timeline';
 
@@ -179,7 +179,7 @@ export function TimelineDocClient({ t: tBase }: { t: unknown }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Timeline } from 'scribble-ui';
+          <code>{`import { Timeline } from 'scribble-ui-react';
 
 export function ProjectMilestones() {
   return (

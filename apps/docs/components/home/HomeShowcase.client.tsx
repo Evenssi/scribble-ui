@@ -17,7 +17,7 @@ import {
   TabPanels,
   Tabs,
   Tag,
-} from 'scribble-ui';
+} from 'scribble-ui-react';
 
 import type { Dictionary } from '../../i18n/getDictionary';
 import type { Locale } from '../../i18n/config';

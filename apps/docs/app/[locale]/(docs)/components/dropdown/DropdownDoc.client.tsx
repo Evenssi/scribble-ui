@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { Button, Dropdown, type DropdownMenuEntry } from 'scribble-ui';
+import { Button, Dropdown, type DropdownMenuEntry } from 'scribble-ui-react';
 
 import type { DropdownDoc } from '../../../../../i18n/dictionaries/zh-CN/components/dropdown';
 
@@ -290,7 +290,7 @@ export function DropdownDocClient({ t: tBase }: { t: unknown }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Button, Dropdown, type DropdownMenuEntry } from 'scribble-ui';
+          <code>{`import { Button, Dropdown, type DropdownMenuEntry } from 'scribble-ui-react';
 
 const menu: DropdownMenuEntry[] = [
   { key: 'edit', label: 'Edit', onClick: () => edit() },

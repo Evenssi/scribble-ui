@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { HandDrawnFilters } from 'scribble-ui';
+import { HandDrawnFilters } from 'scribble-ui-react';
 
 // Pull tokens + component styles from the published package entry.
-// `transpilePackages: ['scribble-ui']` lets Next.js SWC compile the
+// `transpilePackages: ['scribble-ui-react']` lets Next.js SWC compile the
 // workspace JS source on the fly, while CSS is loaded from dist/.
-import 'scribble-ui/styles/tokens.css';
-import 'scribble-ui/styles/components.css';
+import 'scribble-ui-react/styles/tokens.css';
+import 'scribble-ui-react/styles/components.css';
 
 import './globals.css';
 

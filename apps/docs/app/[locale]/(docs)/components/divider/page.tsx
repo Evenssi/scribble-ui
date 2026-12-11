@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { Divider } from 'scribble-ui';
+import { Divider } from 'scribble-ui-react';
 
 import { isLocale } from '../../../../../i18n/config';
 import { getDictionary } from '../../../../../i18n/getDictionary';
@@ -96,7 +96,7 @@ export default async function DividerDocPage({
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Divider } from 'scribble-ui';
+          <code>{`import { Divider } from 'scribble-ui-react';
 
 export function Example() {
   return (

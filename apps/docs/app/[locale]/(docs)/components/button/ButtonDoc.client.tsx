@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button } from 'scribble-ui';
+import { Button } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -140,7 +140,7 @@ export function ButtonDocClient({ t }: { t: ComponentDoc }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Button } from 'scribble-ui';
+          <code>{`import { Button } from 'scribble-ui-react';
 
 export function Example() {
   const [pending, setPending] = useState(false);

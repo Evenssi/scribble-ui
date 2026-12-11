@@ -228,7 +228,7 @@ export const zhCN: Dictionary = {
   },
 
   nav: {
-    brand: 'scribble-ui',
+    brand: 'scribble-ui-react',
     gettingStarted: '开始使用',
     introduction: '简介',
     groups: {
@@ -253,7 +253,7 @@ export const zhCN: Dictionary = {
   home: {
     slogan: '一套手绘风 React 组件库 —— 便利贴遇见白板速写。',
     ledeBefore: '欢迎。这里是 ',
-    ledeCode: 'scribble-ui',
+    ledeCode: 'scribble-ui-react',
     ledeAfter:
       ' 的文档站。这是一套小巧的 React 组件库，偏爱温暖的米白胜过商务蓝、不规则边角胜过完美矩形、硬朗投影胜过 Material 高度。',
     components: '组件',
@@ -333,7 +333,7 @@ export const zhCN: Dictionary = {
         tokens: {
           stepLabel: '2',
           title: '接入 tokens',
-          code: "import 'scribble-ui/styles/tokens.css';\nimport 'scribble-ui/styles/components.css';",
+          code: "import 'scribble-ui-react/styles/tokens.css';\nimport 'scribble-ui-react/styles/components.css';",
           description: '两行 CSS 导入，主题靠 CSS Variables 调。',
         },
         filters: {

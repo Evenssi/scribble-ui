@@ -50,7 +50,7 @@ export const enUS: Dictionary = {
   },
 
   nav: {
-    brand: 'scribble-ui',
+    brand: 'scribble-ui-react',
     gettingStarted: 'Getting started',
     introduction: 'Introduction',
     groups: {
@@ -76,7 +76,7 @@ export const enUS: Dictionary = {
     slogan:
       'A hand-drawn React component library — sticky notes meet whiteboard sketches.',
     ledeBefore: 'Welcome. This is the documentation for ',
-    ledeCode: 'scribble-ui',
+    ledeCode: 'scribble-ui-react',
     ledeAfter:
       ', a small React component library that prefers warm off-white over corporate blue, asymmetric corners over perfect rectangles, and hard offset shadows over Material elevation.',
     components: 'Components',
@@ -156,7 +156,7 @@ export const enUS: Dictionary = {
         tokens: {
           stepLabel: '2',
           title: 'Wire up tokens',
-          code: "import 'scribble-ui/styles/tokens.css';\nimport 'scribble-ui/styles/components.css';",
+          code: "import 'scribble-ui-react/styles/tokens.css';\nimport 'scribble-ui-react/styles/components.css';",
           description: 'Two CSS imports. Theming runs through CSS variables.',
         },
         filters: {

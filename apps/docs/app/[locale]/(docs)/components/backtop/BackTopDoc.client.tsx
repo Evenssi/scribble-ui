@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { BackTop, Card } from 'scribble-ui';
+import { BackTop, Card } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -161,7 +161,7 @@ export function BackTopDocClient({ t }: { t: ComponentDoc }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { BackTop } from 'scribble-ui';
+          <code>{`import { BackTop } from 'scribble-ui-react';
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (

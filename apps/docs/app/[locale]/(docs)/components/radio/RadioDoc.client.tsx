@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Radio, RadioGroup } from 'scribble-ui';
+import { Radio, RadioGroup } from 'scribble-ui-react';
 
 import type { RadioDoc } from '../../../../../i18n/dictionaries/zh-CN/components/radio';
 
@@ -101,7 +101,7 @@ export function RadioDocClient({ t: tBase }: { t: unknown }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Radio, RadioGroup } from 'scribble-ui';
+          <code>{`import { Radio, RadioGroup } from 'scribble-ui-react';
 
 // Standalone — pass name + value yourself.
 <Radio name="tier" value="free" defaultChecked>Free</Radio>

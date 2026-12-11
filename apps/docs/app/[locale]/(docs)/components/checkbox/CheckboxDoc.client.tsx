@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Checkbox, CheckboxGroup } from 'scribble-ui';
+import { Checkbox, CheckboxGroup } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -107,7 +107,7 @@ export function CheckboxDocClient({ t }: { t: ComponentDoc }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Checkbox, CheckboxGroup } from 'scribble-ui';
+          <code>{`import { Checkbox, CheckboxGroup } from 'scribble-ui-react';
 
 // Standalone, controlled.
 const [agree, setAgree] = useState(false);

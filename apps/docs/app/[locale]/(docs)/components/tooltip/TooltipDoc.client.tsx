@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button, Tooltip } from 'scribble-ui';
+import { Button, Tooltip } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -172,7 +172,7 @@ export function TooltipDocClient({ t }: { t: ComponentDoc }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Button, Tooltip } from 'scribble-ui';
+          <code>{`import { Button, Tooltip } from 'scribble-ui-react';
 
 // Basic — hover + focus, top placement, 100ms open delay.
 <Tooltip content="Saves your sketch to the cloud.">

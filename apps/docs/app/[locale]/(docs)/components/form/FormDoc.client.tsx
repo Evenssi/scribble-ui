@@ -11,7 +11,7 @@ import {
   Button,
   NumberInput,
   DatePicker,
-} from 'scribble-ui';
+} from 'scribble-ui-react';
 
 import type { FormDoc } from '../../../../../i18n/dictionaries/zh-CN/components/form';
 
@@ -359,7 +359,7 @@ export function FormDocClient({ t: tBase }: { t: unknown }) {
         </pre>
         <p>{t.rhf.body}</p>
         <pre className="doc-code">
-          <code>{`import { Form, Input, Textarea, Button } from 'scribble-ui';
+          <code>{`import { Form, Input, Textarea, Button } from 'scribble-ui-react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';

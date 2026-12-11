@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Switch } from 'scribble-ui';
+import { Switch } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -110,7 +110,7 @@ export function SwitchDocClient({ t }: { t: ComponentDoc }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Switch } from 'scribble-ui';
+          <code>{`import { Switch } from 'scribble-ui-react';
 
 // Uncontrolled.
 <Switch label="Auto-save" defaultChecked />

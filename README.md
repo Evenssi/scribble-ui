@@ -30,18 +30,18 @@
 ## Install
 
 ```bash
-npm install scribble-ui
+npm install scribble-ui-react
 # or
-pnpm add scribble-ui
+pnpm add scribble-ui-react
 # or
-yarn add scribble-ui
+yarn add scribble-ui-react
 ```
 
 Import the base styles **once** at your app entry:
 
 ```ts
-import 'scribble-ui/styles/tokens.css';     // includes a minimal reset via @import './reset.css'
-import 'scribble-ui/styles/components.css';
+import 'scribble-ui-react/styles/tokens.css';     // includes a minimal reset via @import './reset.css'
+import 'scribble-ui-react/styles/components.css';
 ```
 
 > ℹ️ `tokens.css` already `@import`s a **minimal reset** at the top (about 20 lines — `box-sizing`, button defaults, etc.), so you don't need to import `reset.css` separately. If your project already ships Tailwind Preflight, modern-normalize, or your own reset, scribble-ui's reset coexists peacefully (later rules win as usual).
@@ -49,7 +49,7 @@ import 'scribble-ui/styles/components.css';
 Then mount `<HandDrawnFilters />` **once** at the root of your app — every component references its filter `id`s by URL, so the SVG `<defs>` must live in the DOM:
 
 ```tsx
-import { HandDrawnFilters } from 'scribble-ui';
+import { HandDrawnFilters } from 'scribble-ui-react';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 ### 1. Button
 
 ```tsx
-import { Button } from 'scribble-ui';
+import { Button } from 'scribble-ui-react';
 
 <Button variant="primary" size="md" onClick={() => alert('hi')}>
   Click me
@@ -81,7 +81,7 @@ import { Button } from 'scribble-ui';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Form, Input, Button } from 'scribble-ui';
+import { Form, Input, Button } from 'scribble-ui-react';
 
 const schema = z.object({
   email: z.string().email('Please enter a valid email'),
@@ -129,7 +129,7 @@ export function SignUp() {
 
 ```tsx
 import { useState } from 'react';
-import { Button, Modal } from 'scribble-ui';
+import { Button, Modal } from 'scribble-ui-react';
 
 export function ConfirmDelete() {
   const [open, setOpen] = useState(false);

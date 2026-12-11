@@ -1,6 +1,6 @@
 'use client';
 
-import { Spinner } from 'scribble-ui';
+import { Spinner } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -105,7 +105,7 @@ export function SpinnerDocClient({ t }: { t: ComponentDoc }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Spinner } from 'scribble-ui';
+          <code>{`import { Spinner } from 'scribble-ui-react';
 
 // Default: ring · md · currentColor.
 <Spinner />

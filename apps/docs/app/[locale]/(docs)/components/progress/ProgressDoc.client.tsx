@@ -1,6 +1,6 @@
 'use client';
 
-import { Progress } from 'scribble-ui';
+import { Progress } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -220,7 +220,7 @@ export function ProgressDocClient({ t }: { t: ComponentDoc }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Progress } from 'scribble-ui';
+          <code>{`import { Progress } from 'scribble-ui-react';
 
 // Default: line · md · normal · 0%.
 <Progress value={42} aria-label="Uploading file" />

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button, Card, Tag } from 'scribble-ui';
+import { Button, Card, Tag } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -257,7 +257,7 @@ export function CardDocClient({ t }: { t: ComponentDoc }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Card, Button, Tag } from 'scribble-ui';
+          <code>{`import { Card, Button, Tag } from 'scribble-ui-react';
 
 // Composition: a sticky note with a tag in the header and two
 // buttons in the footer — Card is the surface, not the action.

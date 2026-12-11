@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button, Empty } from 'scribble-ui';
+import { Button, Empty } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -137,7 +137,7 @@ export function EmptyDocClient({ t }: { t: ComponentDoc }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Empty, Button } from 'scribble-ui';
+          <code>{`import { Empty, Button } from 'scribble-ui-react';
 
 export function InboxView({ notes }) {
   if (notes.length === 0) {

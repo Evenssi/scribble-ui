@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, type FormEvent } from 'react';
-import { NumberInput } from 'scribble-ui';
+import { NumberInput } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -170,7 +170,7 @@ export function NumberInputDocClient({ t }: { t: ComponentDoc }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { NumberInput } from 'scribble-ui';
+          <code>{`import { NumberInput } from 'scribble-ui-react';
 
 // Uncontrolled with bounds + step.
 <NumberInput defaultValue={1} min={0} max={10} />

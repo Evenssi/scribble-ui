@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Toaster, toast } from 'scribble-ui';
+import { Button, Toaster, toast } from 'scribble-ui-react';
 
 import type { ToastDoc } from '../../../../../i18n/dictionaries/zh-CN/components/toast';
 
@@ -178,7 +178,7 @@ export function ToastDocClient({ t: tBase }: { t: unknown }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Toaster, toast } from 'scribble-ui';
+          <code>{`import { Toaster, toast } from 'scribble-ui-react';
 
 // 1. Mount once at your app root.
 export default function Root({ children }) {

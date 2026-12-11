@@ -1,6 +1,6 @@
 'use client';
 
-import { Avatar } from 'scribble-ui';
+import { Avatar } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -157,7 +157,7 @@ export function AvatarDocClient({ t }: { t: ComponentDoc }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Avatar } from 'scribble-ui';
+          <code>{`import { Avatar } from 'scribble-ui-react';
 
 // Image with automatic fallback to derived initials.
 <Avatar

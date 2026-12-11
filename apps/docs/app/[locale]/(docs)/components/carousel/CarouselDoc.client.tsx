@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type CSSProperties } from 'react';
-import { Button, Carousel, type CarouselItem } from 'scribble-ui';
+import { Button, Carousel, type CarouselItem } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -258,7 +258,7 @@ export function CarouselDocClient({ t }: { t: ComponentDoc }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Carousel, type CarouselItem } from 'scribble-ui';
+          <code>{`import { Carousel, type CarouselItem } from 'scribble-ui-react';
 
 const items: CarouselItem[] = [
   { key: 'a', content: <img src="/a.jpg" alt="A" /> },

@@ -7,11 +7,11 @@
 ## Installation
 
 ```bash
-npm install scribble-ui
+npm install scribble-ui-react
 # or
-pnpm add scribble-ui
+pnpm add scribble-ui-react
 # or
-yarn add scribble-ui
+yarn add scribble-ui-react
 ```
 
 ## Usage
@@ -19,14 +19,14 @@ yarn add scribble-ui
 Import the base styles **once** at your app entry:
 
 ```tsx
-import 'scribble-ui/styles/tokens.css';
-import 'scribble-ui/styles/components.css';
+import 'scribble-ui-react/styles/tokens.css';
+import 'scribble-ui-react/styles/components.css';
 ```
 
 Mount `<HandDrawnFilters />` once at the root so any component can reference the SVG filter ids:
 
 ```tsx
-import { HandDrawnFilters } from 'scribble-ui';
+import { HandDrawnFilters } from 'scribble-ui-react';
 
 export default function App() {
   return (

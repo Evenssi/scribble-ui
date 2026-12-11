@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Alert, Button } from 'scribble-ui';
+import { Alert, Button } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -165,7 +165,7 @@ export function AlertDocClient({ t }: { t: ComponentDoc }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Alert } from 'scribble-ui';
+          <code>{`import { Alert } from 'scribble-ui-react';
 
 // Title + description.
 <Alert variant="success" title="Saved">

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button, Input, Modal } from 'scribble-ui';
+import { Button, Input, Modal } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -250,7 +250,7 @@ export function ModalDocClient({ t }: { t: ComponentDoc }) {
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
           <code>{`import { useState } from 'react';
-import { Button, Modal } from 'scribble-ui';
+import { Button, Modal } from 'scribble-ui-react';
 
 function Example() {
   const [open, setOpen] = useState(false);

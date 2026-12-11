@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button, Drawer } from 'scribble-ui';
+import { Button, Drawer } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -236,7 +236,7 @@ export function DrawerDocClient({ t }: { t: ComponentDoc }) {
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
           <code>{`import { useState } from 'react';
-import { Button, Drawer } from 'scribble-ui';
+import { Button, Drawer } from 'scribble-ui-react';
 
 function Example() {
   const [open, setOpen] = useState(false);

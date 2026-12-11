@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { DatePicker } from 'scribble-ui';
+import { DatePicker } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -242,7 +242,7 @@ export function DatePickerDocClient({ t }: { t: ComponentDoc }) {
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
           <code>{`import { useState } from 'react';
-import { DatePicker } from 'scribble-ui';
+import { DatePicker } from 'scribble-ui-react';
 
 // 1. Uncontrolled
 <DatePicker placeholder="Pick a date" />

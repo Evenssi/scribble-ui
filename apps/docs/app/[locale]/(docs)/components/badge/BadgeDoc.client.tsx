@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Badge, Button } from 'scribble-ui';
+import { Badge, Button } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -171,7 +171,7 @@ export function BadgeDocClient({ t }: { t: ComponentDoc }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Badge } from 'scribble-ui';
+          <code>{`import { Badge } from 'scribble-ui-react';
 
 // Standalone
 <Badge count={5} />

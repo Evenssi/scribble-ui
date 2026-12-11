@@ -1,6 +1,6 @@
 'use client';
 
-import { Skeleton } from 'scribble-ui';
+import { Skeleton } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -106,7 +106,7 @@ export function SkeletonDocClient({ t }: { t: ComponentDoc }) {
       <section className="doc-section">
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
-          <code>{`import { Skeleton } from 'scribble-ui';
+          <code>{`import { Skeleton } from 'scribble-ui-react';
 
 // Single line of text.
 <Skeleton width="60%" />

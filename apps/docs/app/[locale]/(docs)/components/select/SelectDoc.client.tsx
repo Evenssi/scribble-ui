@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Select, Option } from 'scribble-ui';
+import { Select, Option } from 'scribble-ui-react';
 
 import type { ComponentDoc } from '../../../../../i18n/dictionaries/zh-CN';
 
@@ -212,7 +212,7 @@ export function SelectDocClient({ t }: { t: ComponentDoc }) {
         <h2 className="doc-h2">{t.sections.code}</h2>
         <pre className="doc-code">
           <code>{`import { useState } from 'react';
-import { Select, Option } from 'scribble-ui';
+import { Select, Option } from 'scribble-ui-react';
 
 const FRUITS = [
   { value: 'apple', label: 'Apple' },
